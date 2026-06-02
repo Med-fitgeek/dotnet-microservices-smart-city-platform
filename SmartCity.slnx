@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shared/SmartCity.Shared/SmartCity.Shared.csproj" />
+    <Project Path="src/ApiGateway/SmartCity.ApiGateway/SmartCity.ApiGateway.csproj" />
+    <Project Path="src/DeviceService/SmartCity.DeviceService/SmartCity.DeviceService.csproj" />
+    <Project Path="src/MonitoringService/SmartCity.MonitoringService/SmartCity.MonitoringService.csproj" />
+    <Project Path="src/AlertService/SmartCity.AlertService/SmartCity.AlertService.csproj" />
+  </Folder>
+</Solution>

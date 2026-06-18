@@ -1,0 +1,154 @@
+@use './styles/tokens' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--sc-bg-canvas);
+  color: var(--sc-text-primary);
+  font-family: var(--sc-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--sc-accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--sc-accent-soft);
+}
+
+// ---------------------------------------------------------------------------
+// Boutons génériques (utilisés hors des composants partagés, ex: pages auth)
+// ---------------------------------------------------------------------------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--sc-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--sc-transition-fast), box-shadow var(--sc-transition-fast), background var(--sc-transition-fast);
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: var(--sc-accent);
+  color: #05201e;
+
+  &:hover:not(:disabled) {
+    background: var(--sc-accent-strong);
+    box-shadow: var(--sc-shadow-glow-accent);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--sc-border-strong);
+  color: var(--sc-text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--sc-bg-surface-hover);
+  }
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--sc-danger);
+  color: var(--sc-danger);
+
+  &:hover:not(:disabled) {
+    background: var(--sc-danger-soft);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--sc-text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--sc-bg-surface-hover);
+    color: var(--sc-text-primary);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Champs de formulaire génériques (pages auth + dialogs)
+// ---------------------------------------------------------------------------
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sc-text-secondary);
+  }
+
+  input,
+  select {
+    height: 42px;
+    padding: 0 14px;
+    background: var(--sc-bg-surface-raised);
+    border: 1px solid var(--sc-border-subtle);
+    border-radius: var(--sc-radius-md);
+    color: var(--sc-text-primary);
+    font-size: 14px;
+    transition: border-color var(--sc-transition-fast);
+
+    &:focus {
+      outline: none;
+      border-color: var(--sc-accent);
+    }
+
+    &::placeholder {
+      color: var(--sc-text-muted);
+    }
+  }
+}
+
+.form-error {
+  color: var(--sc-danger);
+  font-size: 13px;
+  margin: 0;
+}

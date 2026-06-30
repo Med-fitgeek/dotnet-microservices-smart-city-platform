@@ -1,0 +1,52 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+.stat-card {
+  @include card;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sc-radius-md);
+  flex-shrink: 0;
+
+  &.accent-accent { background: var(--sc-accent-soft); color: var(--sc-accent); }
+  &.accent-success { background: var(--sc-success-soft); color: var(--sc-success); }
+  &.accent-warning { background: var(--sc-warning-soft); color: var(--sc-warning); }
+  &.accent-danger { background: var(--sc-danger-soft); color: var(--sc-danger); }
+  &.accent-info { background: var(--sc-info-soft); color: var(--sc-info); }
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sc-text-secondary);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--sc-text-muted);
+}

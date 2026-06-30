@@ -1,0 +1,49 @@
+@use '../../../../styles/tokens' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tone-success {
+  background: var(--sc-success-soft);
+  color: var(--sc-success);
+  .dot { background: var(--sc-success); }
+}
+
+.tone-warning {
+  background: var(--sc-warning-soft);
+  color: var(--sc-warning);
+  .dot { background: var(--sc-warning); }
+}
+
+.tone-danger {
+  background: var(--sc-danger-soft);
+  color: var(--sc-danger);
+  .dot { background: var(--sc-danger); }
+}
+
+.tone-info {
+  background: var(--sc-info-soft);
+  color: var(--sc-info);
+  .dot { background: var(--sc-info); }
+}
+
+.tone-neutral {
+  background: var(--sc-bg-surface-raised);
+  color: var(--sc-text-secondary);
+  .dot { background: var(--sc-text-muted); }
+}

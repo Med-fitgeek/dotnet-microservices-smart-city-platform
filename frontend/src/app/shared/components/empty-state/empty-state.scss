@@ -1,0 +1,36 @@
+@use '../../../../styles/tokens' as *;
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 8px;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sc-bg-surface-raised);
+  color: var(--sc-text-muted);
+  margin-bottom: 4px;
+}
+
+.empty-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--sc-text-primary);
+}
+
+.empty-description {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sc-text-secondary);
+  max-width: 320px;
+}

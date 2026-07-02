@@ -1,0 +1,28 @@
+@use '../../../../styles/tokens' as *;
+
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+}
+
+.pulse-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sc-border-strong);
+  justify-self: center;
+  align-self: center;
+
+  &.active {
+    background: var(--sc-accent);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.35; box-shadow: 0 0 0 rgba(52, 224, 216, 0); }
+  50% { opacity: 1; box-shadow: 0 0 8px rgba(52, 224, 216, 0.8); }
+}

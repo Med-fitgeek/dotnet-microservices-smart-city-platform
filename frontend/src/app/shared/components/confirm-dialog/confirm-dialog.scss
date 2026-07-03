@@ -1,0 +1,40 @@
+@use '../../../../styles/tokens' as *;
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 13, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  animation: fade-in 120ms ease;
+}
+
+.dialog-panel {
+  width: min(420px, calc(100vw - 32px));
+  background: var(--sc-bg-surface-raised);
+  border: 1px solid var(--sc-border-subtle);
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h3 { font-size: 16px; }
+  p { margin: 0; color: var(--sc-text-secondary); font-size: 14px; }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

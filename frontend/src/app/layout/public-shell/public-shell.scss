@@ -1,0 +1,44 @@
+@use '../../../styles/tokens' as *;
+
+.public-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.public-topbar {
+  height: var(--sc-topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--sc-border-subtle);
+  position: sticky;
+  top: 0;
+  background: rgba(11, 15, 23, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--sc-text-primary);
+  text-decoration: none;
+
+  sc-icon { color: var(--sc-accent); }
+
+  &:hover { text-decoration: none; }
+}
+
+.public-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.public-content {
+  flex: 1;
+}

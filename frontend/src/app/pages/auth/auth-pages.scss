@@ -1,0 +1,59 @@
+@use '../../../styles/tokens' as *;
+@use '../../../styles/mixins' as *;
+
+.auth-page {
+  min-height: calc(100vh - var(--sc-topbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  @include card;
+  width: min(420px, 100%);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sc-radius-md);
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent);
+  margin-bottom: 4px;
+}
+
+.auth-card h1 {
+  font-size: 22px;
+}
+
+.auth-subtitle {
+  margin: -8px 0 4px;
+  font-size: 13.5px;
+  color: var(--sc-text-secondary);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--sc-text-secondary);
+  margin: 4px 0 0;
+}

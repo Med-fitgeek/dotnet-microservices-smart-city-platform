@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()" novalidate>
+    <div class="auth-icon">
+      <sc-icon name="user" [size]="22" />
+    </div>
+    <h1>Create your account</h1>
+    <p class="auth-subtitle">You'll get read-only viewer access — an admin can upgrade your role later.</p>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="firstName">First name</label>
+        <input id="firstName" name="firstName" type="text" [(ngModel)]="form.firstName" />
+      </div>
+      <div class="field">
+        <label for="lastName">Last name</label>
+        <input id="lastName" name="lastName" type="text" [(ngModel)]="form.lastName" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" [(ngModel)]="form.username" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="form.email" />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        placeholder="At least 8 characters"
+        [(ngModel)]="form.password"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="form-error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Creating account…' : 'Create account' }}
+    </button>
+
+    <p class="auth-switch">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </form>
+</div>

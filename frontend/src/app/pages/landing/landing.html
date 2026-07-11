@@ -1,0 +1,72 @@
+<section class="hero">
+  <div class="hero-grid-decor">
+    <sc-pulse-grid />
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">
+      <sc-icon name="activity" [size]="14" />
+      Live city infrastructure monitoring
+    </span>
+    <h1>Every sensor in the city.<br />One control tower.</h1>
+    <p class="hero-subtitle">
+      Smart City Platform brings device management, real-time monitoring and
+      automated alerting together — so nothing in your infrastructure goes
+      unnoticed.
+    </p>
+    <div class="hero-cta">
+      <a routerLink="/register" class="btn btn-primary btn-lg">
+        Get started free
+        <sc-icon name="chevron-right" [size]="16" />
+      </a>
+      <a routerLink="/login" class="btn btn-secondary btn-lg">Sign in</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-header">
+    <h2>Built for real city operations</h2>
+    <p>From a single misbehaving sensor to a fleet of thousands, the platform scales with you.</p>
+  </div>
+  <div class="feature-grid">
+    @for (feature of features; track feature.title) {
+      <div class="feature-card">
+        <div class="feature-icon">
+          <sc-icon [name]="feature.icon" [size]="22" />
+        </div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="section-header">
+    <h2>How it works</h2>
+    <p>Three steps between a raw sensor reading and an actionable alert.</p>
+  </div>
+  <div class="steps">
+    @for (step of steps; track step.number) {
+      <div class="step">
+        <span class="step-number">{{ step.number }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="final-cta-panel">
+    <h2>Ready to see your city clearly?</h2>
+    <p>Create an account and register your first device in under a minute.</p>
+    <a routerLink="/register" class="btn btn-primary btn-lg">Create free account</a>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <span>&copy; 2026 Smart City Platform</span>
+  <span class="footer-dot">&middot;</span>
+  <span>Built with .NET, YARP &amp; Angular</span>
+</footer>

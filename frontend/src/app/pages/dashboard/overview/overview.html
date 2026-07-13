@@ -1,0 +1,100 @@
+<div class="page-header">
+  <div>
+    <h1>Overview</h1>
+    <p class="page-subtitle">City-wide snapshot of your device fleet and open incidents.</p>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <sc-stat-card
+    label="Monitored devices"
+    [value]="totalDevices()"
+    icon="cpu"
+    accent="accent"
+    hint="Across all device types"
+  />
+  <sc-stat-card
+    label="Online"
+    [value]="onlineDevices()"
+    icon="activity"
+    accent="success"
+    hint="Reporting within expected window"
+  />
+  <sc-stat-card
+    label="Offline"
+    [value]="offlineDevices()"
+    icon="wifi-off"
+    accent="danger"
+    hint="No recent telemetry"
+  />
+  <sc-stat-card
+    label="Active alerts"
+    [value]="activeAlerts().length"
+    icon="bell"
+    accent="warning"
+    hint="Awaiting acknowledgement"
+  />
+</div>
+
+<div class="panel-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Recent alerts</h2>
+      <a routerLink="/app/alerts" class="panel-link">View all</a>
+    </div>
+
+    @if (isLoading()) {
+      <p class="panel-loading">Loading…</p>
+    } @else if (activeAlerts().length === 0) {
+      <sc-empty-state
+        icon="check-circle"
+        title="No active alerts"
+        description="Everything is operating within normal thresholds."
+      />
+    } @else {
+      <ul class="alert-list">
+        @for (alert of activeAlerts().slice(0, 6); track alert.id) {
+          <li class="alert-row">
+            <sc-status-badge [label]="alert.severity" />
+            <div class="alert-info">
+              <span class="alert-message">{{ alert.message }}</span>
+              <span class="alert-meta">{{ alert.type | alertTypeLabel }} &middot; {{ alert.createdAt | relativeTime }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Device fleet</h2>
+      <a routerLink="/app/devices" class="panel-link">View all</a>
+    </div>
+
+    @if (isLoading()) {
+      <p class="panel-loading">Loading…</p>
+    } @else if (monitoredDevices().length === 0) {
+      <sc-empty-state
+        icon="cpu"
+        title="No devices yet"
+        description="Register your first device to start seeing data here."
+      />
+    } @else {
+      <ul class="device-list">
+        @for (device of monitoredDevices().slice(0, 6); track device.id) {
+          <li class="device-row">
+            <sc-status-badge [label]="device.status" />
+            <div class="device-info">
+              <span class="device-id">Device {{ device.deviceId.slice(0, 8) }}</span>
+              <span class="device-meta">Seen {{ device.lastSeenAt | relativeTime }}</span>
+            </div>
+            @if (device.lastTemperature !== null) {
+              <span class="device-temp">{{ device.lastTemperature }}°C</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

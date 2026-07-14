@@ -1,0 +1,70 @@
+<div class="page-header">
+  <div>
+    <h1>Devices</h1>
+    <p class="page-subtitle">Every sensor, camera and light registered in the city.</p>
+  </div>
+  @if (auth.hasRole('CITY_ADMIN', 'TECHNICIAN')) {
+    <button class="btn btn-primary" (click)="openCreateDialog()">
+      <sc-icon name="plus" [size]="16" />
+      Register device
+    </button>
+  }
+</div>
+
+<div class="data-panel">
+  <div class="data-toolbar">
+    <div class="search-input">
+      <sc-icon name="search" [size]="15" />
+      <input type="text" placeholder="Search by name or location…" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" />
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <p class="panel-loading">Loading devices…</p>
+  } @else if (filteredDevices().length === 0) {
+    <sc-empty-state
+      icon="cpu"
+      title="No devices found"
+      description="Try a different search, or register your first device."
+    />
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Last seen</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (device of filteredDevices(); track device.id) {
+          <tr>
+            <td>
+              <span class="table-cell-muted">{{ device.id.slice(0, 8) }}</span>
+            </td>
+            <td>{{ device.type | deviceTypeLabel }}</td>
+            <td><sc-status-badge [label]="device.status" /></td>
+            <td>{{ device.monitoring?.lastSeenAt | relativeTime }}</td>
+            <td>
+              @if (auth.hasRole('CITY_ADMIN')) {
+                <div class="table-actions">
+                  <button class="icon-btn danger" title="Deactivate" (click)="deactivate(device)">
+                    <sc-icon name="x-circle" [size]="16" />
+                  </button>
+                </div>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+<app-device-form-dialog
+  [open]="isFormOpen()"
+  (closed)="isFormOpen.set(false)"
+  (created)="onDeviceCreated()"
+/>

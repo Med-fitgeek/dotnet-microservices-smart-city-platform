@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div>
+    <h1>Monitoring</h1>
+    <p class="page-subtitle">Live telemetry from every device currently reporting in.</p>
+  </div>
+</div>
+
+<div class="data-panel">
+  <div class="data-toolbar">
+    <div class="search-input">
+      <sc-icon name="search" [size]="15" />
+      <input type="text" placeholder="Search by device id…" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" />
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <p class="panel-loading">Loading telemetry…</p>
+  } @else if (filteredDevices().length === 0) {
+    <sc-empty-state
+      icon="activity"
+      title="No telemetry yet"
+      description="Monitored devices will appear here as soon as they report their first reading."
+    />
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th>Status</th>
+          <th>Temperature</th>
+          <th>Humidity</th>
+          <th>Battery</th>
+          <th>Last seen</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (device of filteredDevices(); track device.id) {
+          <tr>
+            <td><span class="table-cell-muted">{{ device.deviceId.slice(0, 8) }}</span></td>
+            <td><sc-status-badge [label]="device.status" /></td>
+            <td>{{ device.lastTemperature !== null ? device.lastTemperature + '°C' : '—' }}</td>
+            <td>{{ device.lastHumidity !== null ? device.lastHumidity + '%' : '—' }}</td>
+            <td>
+              @if (device.lastBatteryLevel !== null) {
+                <sc-status-badge [label]="device.lastBatteryLevel + '%'" [forceTone]="batteryTone(device.lastBatteryLevel)" />
+              } @else {
+                —
+              }
+            </td>
+            <td>{{ device.lastSeenAt | relativeTime }}</td>
+            <td>
+              <div class="table-actions">
+                <a class="icon-btn" [routerLink]="['/app/monitoring', device.deviceId]" title="View readings">
+                  <sc-icon name="chevron-right" [size]="16" />
+                </a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

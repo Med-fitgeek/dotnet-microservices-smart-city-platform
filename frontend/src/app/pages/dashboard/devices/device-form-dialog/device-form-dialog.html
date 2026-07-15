@@ -1,0 +1,49 @@
+@if (open) {
+  <div class="dialog-overlay" (click)="close()">
+    <div class="dialog-panel" (click)="$event.stopPropagation()">
+      <div class="dialog-header">
+        <h3>Register a new device</h3>
+        <button class="icon-btn" (click)="close()" aria-label="Close">
+          <sc-icon name="x" [size]="16" />
+        </button>
+      </div>
+
+      <form (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="device-name">Device name</label>
+          <input id="device-name" name="name" type="text" placeholder="Rooftop sensor — Block 12" [(ngModel)]="form.name" />
+        </div>
+
+        <div class="field">
+          <label for="device-type">Device type</label>
+          <select id="device-type" name="type" [(ngModel)]="form.type">
+            @for (t of deviceTypes; track t) {
+              <option [value]="t">{{ t | deviceTypeLabel }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="device-location">Location</label>
+          <input id="device-location" name="location" type="text" placeholder="12 Rue de la Gare, Lyon" [(ngModel)]="form.location" />
+        </div>
+
+        <div class="field">
+          <label for="device-firmware">Firmware version</label>
+          <input id="device-firmware" name="firmwareVersion" type="text" placeholder="1.0.0" [(ngModel)]="form.firmwareVersion" />
+        </div>
+
+        @if (errorMessage()) {
+          <p class="form-error">{{ errorMessage() }}</p>
+        }
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" (click)="close()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Registering…' : 'Register device' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

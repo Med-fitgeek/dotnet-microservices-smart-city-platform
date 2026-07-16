@@ -1,0 +1,70 @@
+<div class="page-header">
+  <div>
+    <h1>Alerts</h1>
+    <p class="page-subtitle">Threshold breaches detected across the device fleet.</p>
+  </div>
+</div>
+
+<div class="data-panel">
+  <div class="data-toolbar">
+    <div class="filter-pills">
+      @for (option of severityOptions; track option) {
+        <button
+          class="filter-pill"
+          [class.active]="severityFilter() === option"
+          (click)="severityFilter.set(option)"
+        >
+          {{ option === 'all' ? 'All severities' : option }}
+        </button>
+      }
+    </div>
+
+    <label class="toggle-field">
+      <input type="checkbox" [ngModel]="showAcknowledged()" (ngModelChange)="showAcknowledged.set($event)" />
+      Show acknowledged
+    </label>
+  </div>
+
+  @if (isLoading()) {
+    <p class="panel-loading">Loading alerts…</p>
+  } @else if (filteredAlerts().length === 0) {
+    <sc-empty-state
+      icon="check-circle"
+      title="No matching alerts"
+      description="Nothing to show for this filter — try broadening it, or check back later."
+    />
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Type</th>
+          <th>Message</th>
+          <th>Device</th>
+          <th>Raised</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (alert of filteredAlerts(); track alert.id) {
+          <tr [class.acknowledged-row]="alert.acknowledged">
+            <td><sc-status-badge [label]="alert.severity" /></td>
+            <td>{{ alert.type | alertTypeLabel }}</td>
+            <td>{{ alert.message }}</td>
+            <td><span class="table-cell-muted">{{ alert.deviceId.slice(0, 8) }}</span></td>
+            <td>{{ alert.createdAt | relativeTime }}</td>
+            <td>
+              <div class="table-actions">
+                @if (!alert.acknowledged) {
+                  <button class="icon-btn" title="Acknowledge" (click)="acknowledge(alert)">
+                    <sc-icon name="check" [size]="16" />
+                  </button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

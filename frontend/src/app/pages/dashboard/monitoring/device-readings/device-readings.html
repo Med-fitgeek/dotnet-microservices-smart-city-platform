@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div>
+    <a routerLink="/app/monitoring" class="back-link">
+      <sc-icon name="chevron-right" [size]="14" />
+      Back to monitoring
+    </a>
+    <h1>Device {{ deviceId().slice(0, 8) }}</h1>
+    <p class="page-subtitle">Full sensor reading history for this device.</p>
+  </div>
+</div>
+
+@if (isLoading()) {
+  <p class="panel-loading">Loading readings…</p>
+} @else if (readings().length === 0) {
+  <sc-empty-state
+    icon="activity"
+    title="No readings recorded"
+    description="This device has not reported any telemetry yet."
+  />
+} @else {
+  <div class="data-panel">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Temperature</th>
+          <th>Humidity</th>
+          <th>Battery</th>
+          <th>Recorded</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reading of readings(); track reading.id) {
+          <tr>
+            <td>{{ reading.temperature }}°C</td>
+            <td>{{ reading.humidity }}%</td>
+            <td>{{ reading.batteryLevel }}%</td>
+            <td>{{ reading.occurredAt | relativeTime }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
